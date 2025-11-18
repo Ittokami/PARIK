@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PARIK.Views.Atividade_Cadastro"
+             xmlns:local="clr-namespace:PARIK.ViewModels" 
+             xmlns:local1="clr-namespace:PARIK.Converters" 
+             BackgroundColor="#121212"
+             Title="Atividade_Cadastro">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local1:EqualsConverter x:Key="EqualsConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Nova Ordem de Serviço"
+                   FontAttributes="Bold"
+                   FontSize="22"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+
+            <!-- Título -->
+            <Frame BackgroundColor="#1E1E1E" CornerRadius="10" Padding="10">
+                <Entry Placeholder="Título"
+                       Text="{Binding NovaOS.Titulo}"
+                       PlaceholderColor="#777"
+                       TextColor="White"
+                       BackgroundColor="Transparent"/>
+            </Frame>
+
+            <!-- Descrição -->
+            <Frame BackgroundColor="#1E1E1E" CornerRadius="10" Padding="10">
+                <Editor Placeholder="Descrição"
+                        Text="{Binding NovaOS.Descricao}"
+                        PlaceholderColor="#777"
+                        TextColor="White"
+                        AutoSize="TextChanges"
+                        BackgroundColor="Transparent"
+                        HeightRequest="100"/>
+            </Frame>
+
+            <!-- Responsável -->
+            <Frame BackgroundColor="#1E1E1E" CornerRadius="10" Padding="10">
+                <Entry Placeholder="Responsável"
+                       Text="{Binding NovaOS.Responsavel}"
+                       PlaceholderColor="#777"
+                       TextColor="White"
+                       BackgroundColor="Transparent"/>
+            </Frame>
+
+            <!-- Prioridade -->
+            <Label Text="Prioridade" TextColor="White" FontAttributes="Bold"/>
+            <HorizontalStackLayout Spacing="15">
+                <RadioButton Content="Baixa"
+                             GroupName="Prioridade"
+                             BackgroundColor="Transparent"
+                             IsChecked="{Binding NovaOS.Prioridade, Converter={StaticResource EqualsConverter}, ConverterParameter='Baixa'}"
+                             TextColor="White"/>
+                <RadioButton Content="Normal"
+                             GroupName="Prioridade"
+                             BackgroundColor="Transparent"
+                             IsChecked="{Binding NovaOS.Prioridade, Converter={StaticResource EqualsConverter}, ConverterParameter='Normal'}"
+                             TextColor="White"/>
+                <RadioButton Content="Alta"
+                             GroupName="Prioridade"
+                             BackgroundColor="Transparent"
+                             IsChecked="{Binding NovaOS.Prioridade, Converter={StaticResource EqualsConverter}, ConverterParameter='Alta'}"
+                             TextColor="White"/>
+            </HorizontalStackLayout>
+
+            <!-- Prazo -->
+
+            <Frame BackgroundColor="#1E1E1E" CornerRadius="10" Padding="10">
+                <VerticalStackLayout>
+                    <Label Text="Prazo" TextColor="#E50914" FontAttributes="Bold"/>
+                    <DatePicker Date="{Binding .Prazo}" TextColor="#777" BackgroundColor="Transparent"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#1E1E1E" CornerRadius="10" Padding="10">
+                <Picker TextColor="White" TitleColor="#777" Title="Tipo de Serviço" ItemsSource="{Binding TiposServico}" SelectedItem="{Binding TipoServico}" />
+            </Frame>
+
+            <Frame BackgroundColor="#1E1E1E" CornerRadius="10" Padding="10">
+                <Picker TextColor="White" TitleColor="#777" Title="Equipamento" ItemsSource="{Binding Equipamentos}" ItemDisplayBinding="{Binding Titulo}" SelectedItem="{Binding EquipamentoSelecionado}" />
+            </Frame>
+            <!-- Botões -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,15,0,0">
+                <Button Text="Salvar"
+                        BackgroundColor="#E50914"
+                        TextColor="White"
+                        CornerRadius="10"
+                        Command="{Binding SalvarCommand}"/>
+                <Button Text="Limpar"
+                        BackgroundColor="#333"
+                        TextColor="White"
+                        CornerRadius="10"
+                        Command="{Binding LimparCommand}"
+                        Grid.Column="1"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PARIK.MainPage"
+             BackgroundColor="#121212">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ===== MENU SUPERIOR ===== -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto"
+              Padding="20,10">
+
+            <BoxView Grid.Column="0" />
+            <HorizontalStackLayout Grid.Column="1"
+                                   Spacing="1"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="End"
+                                   MaximumWidthRequest="350">
+                <Button BackgroundColor="Transparent" Text="Home" TextColor="White" Clicked="HomePage_Clicked"/>
+                <Button BackgroundColor="Transparent" Text="Planos" TextColor="White" />
+                <Button BackgroundColor="Transparent" Text="Sobre" TextColor="White" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- ===== CONTEÚDO PRINCIPAL (ROLÁVEL) ===== -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="5" Spacing="5">
+
+                <!-- BLOCO PRINCIPAL -->
+                <Frame CornerRadius="20"
+                       BackgroundColor="Transparent"
+                       Padding="5,10,60,10" >
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Gerencie suas Manutenções com Inteligência"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               LineBreakMode="WordWrap" />
+
+                        <Label Text="Simplifique o controle de equipamentos, segurança e operações, tudo em um só sistema"
+                               FontSize="16"
+                               TextColor="#BBBBBB"
+                               LineBreakMode="WordWrap"/>
+
+                        <VerticalStackLayout Padding="0,20,100,0" Spacing="5" >
+                            <Button Text="Testar Gratuitamente"
+                                BackgroundColor="#E50914"
+                                FontSize="14"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="50"/>
+
+                            <Button Text="Conheça Mais"
+                                BackgroundColor="#2A2A2A"
+                                FontSize="14"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="50"/>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- VISITANTES -->
+
+                <Label Text="Mais Detalhes"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="White" Margin="5"/>
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                    <FlexLayout>
+                        <Frame CornerRadius="15" Padding="5" BackgroundColor="#2A2A2A" WidthRequest="160" HeightRequest="120" Margin="2">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10" Padding="5">
+                                <Image Source="user_icon_w.png" HeightRequest="32" WidthRequest="32" />
+                                <Label Text="Controle de Equipamentos" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <Frame CornerRadius="15" Padding="5" BackgroundColor="#2A2A2A" WidthRequest="160" HeightRequest="120" Margin="2">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10" Padding="5">
+                                <Image Source="user_icon_w.png" HeightRequest="32" WidthRequest="32" />
+                                <Label Text="Ordens de Serviço" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <Frame CornerRadius="15" Padding="5" BackgroundColor="#2A2A2A" WidthRequest="160" HeightRequest="120" Margin="2">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10" Padding="5">
+                                <Image Source="user_icon_w.png" HeightRequest="32" WidthRequest="32" />
+                                <Label Text="Estoque e Almoxarifado" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Frame>
+                        <Frame CornerRadius="15" Padding="5" BackgroundColor="#2A2A2A" WidthRequest="160" HeightRequest="120" Margin="2">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10" Padding="5">
+                                <Image Source="user_icon_w.png" HeightRequest="32" WidthRequest="32" />
+                                <Label Text="Equipe e Atribuições" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Frame>
+                        <Frame CornerRadius="15" Padding="5" BackgroundColor="#2A2A2A" WidthRequest="160" HeightRequest="120" Margin="2">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10" Padding="5">
+                                <Image Source="user_icon_w.png" HeightRequest="32" WidthRequest="32" />
+                                <Label Text="Relatórios e Indicadores" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </FlexLayout>
+                </ScrollView>
+
+                <Label Text="Estabelecimentos"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="White" Margin="5"/>
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5" Padding="5">
+                        <ImageButton Source="pariklogo.png" HeightRequest="85" WidthRequest="85" Scale="2"/>
+                        <Label Text="PARIK" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </ScrollView>
+                <Frame CornerRadius="20" Padding="15" Margin="5"
+               BackgroundColor="#2A2A2A"
+               HasShadow="False">
+                    <HorizontalStackLayout Spacing="15">
+                        <Image Source="user_icon_w.png" HeightRequest="42"/>
+                        <VerticalStackLayout>
+                            <Label Text="Área Comercial" TextColor="#E50914" FontSize="18" FontAttributes="Bold"/>
+                            <Label Text="Gerencie sua vitrine e conecte-se a clientes" TextColor="#BBBBBB" FontSize="12"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <!-- ===== RODAPÉ ===== -->
+                <Grid Grid.Row="2"
+                      Padding="20,10"
+                      BackgroundColor="Transparent"
+                      VerticalOptions="End">
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="25">
+                        <Button TextColor="#888888" BackgroundColor="Transparent" FontSize="12" Text="Política de privacidade"/>
+                        <Button TextColor="#888888" BackgroundColor="Transparent" FontSize="12" Text="Termos"/>
+                        <Button TextColor="#888888" BackgroundColor="Transparent" FontSize="12" Text="Contatos"/>
+                    </HorizontalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ===== BOTÃO FLUTUANTE ===== -->
+        <AbsoluteLayout Grid.RowSpan="3" Padding="5">
+            <Frame BackgroundColor="#E50914"
+                   CornerRadius="40"
+                   WidthRequest="56"
+                   HeightRequest="56"
+                   HasShadow="True"
+                   AbsoluteLayout.LayoutBounds="1,1,56,56"
+                   AbsoluteLayout.LayoutFlags="PositionProportional"
+                   Padding="0">
+                <Image Source="zap_w.png"
+                       HeightRequest="24"
+                       WidthRequest="24"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Frame>
+        </AbsoluteLayout>
+    </Grid>
+</ContentPage>

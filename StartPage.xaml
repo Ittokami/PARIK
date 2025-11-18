@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PARIK.StartPage"
+             Title="StartPage"
+             BackgroundColor="#121212">
+
+    <Grid RowDefinitions="Auto,Auto,1,*">
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto"
+              Padding="25">
+            <StackLayout>
+                <Image Source="pariklogo.png"
+                    WidthRequest="140"
+                    HeightRequest="140"
+                       Scale="1.5"
+                    Aspect="AspectFit" />
+            </StackLayout>
+        </Grid>
+        <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+        <VerticalStackLayout Padding="15" HorizontalOptions="Center" VerticalOptions="Center" Grid.Row="1">
+            <Frame CornerRadius="20"
+                   HorizontalOptions="Center"
+                   BackgroundColor="Transparent"
+                   Padding="5" >
+                <VerticalStackLayout Spacing="5" >
+                    <Label Text="Bem-vindo ao PARIK.ONE" TextColor="White" FontSize="22" HorizontalOptions="Center"/>
+                    <Label Text="Explore o sistema e descubra novas possibilidades." FontSize="16" HorizontalOptions="Center" TextColor="#BBBBBB" LineBreakMode="WordWrap"/>
+                    <VerticalStackLayout Padding="20" Spacing="5" >
+                        <Button Text="Adquirir o Sistema"
+                                BackgroundColor="#E50914"
+                                FontSize="14"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="50"
+                                Clicked="ButtonAdquirir_Clicked"/>
+
+                        <Button Text="Acessar demonstração"
+                                BackgroundColor="#1E1E1E"
+                                FontSize="14"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="50"
+                                Clicked="demo_Clicked"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+            
+            <Grid Padding="0,15,0,40">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <BoxView Grid.Column="0" HeightRequest="1" BackgroundColor="#888888" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="OU" FontAttributes="Bold" TextColor="#888888" HorizontalOptions="Center" Margin="10,0"/>
+                <BoxView Grid.Column="2" HeightRequest="1" BackgroundColor="#888888" VerticalOptions="Center" />
+            </Grid>
+            <!-- Botão de login -->
+            <Button Text="Fazer Login" BackgroundColor="Transparent" TextColor="#E50914" BorderColor="#E50914" BorderWidth="1" CornerRadius="12" FontAttributes="Bold" HeightRequest="45" Clicked="ButtonLogin_Clicked"/>
+
+            <Frame CornerRadius="20" Padding="15" Margin="15" BackgroundColor="#1E1E1E" WidthRequest="325" HorizontalOptions="Center" HasShadow="False">
+                <HorizontalStackLayout Spacing="15">
+                    <Image Source="user_icon_w.png" HeightRequest="42"/>
+                    <VerticalStackLayout>
+                        <Label TextColor="White" FontSize="16" HorizontalTextAlignment="Start" Text="Área Comercial" FontAttributes="Bold" />
+                        <Label TextColor="#BBBBBB" FontSize="12" HorizontalTextAlignment="Start" Text="Gerencie sua vitrine e conecte-se a clientes"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+
+        <!-- ===== RODAPÉ ===== -->
+        <Grid Grid.Row="3"
+              Padding="20,10"
+              BackgroundColor="Transparent"
+              VerticalOptions="End">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="25">
+                <Label Text="Versão 1.0 | PARIK"  TextColor="LightGray"/>
+            </HorizontalStackLayout>
+
+        </Grid>
+
+        <!-- ===== BOTÃO FLUTUANTE ===== -->
+        <AbsoluteLayout Grid.RowSpan="4" Padding="5">
+            <Frame BackgroundColor="#E50914"
+                   CornerRadius="40"
+                   WidthRequest="56"
+                   HeightRequest="56"
+                   HasShadow="True"
+                   AbsoluteLayout.LayoutBounds="1,1,56,56"
+                   AbsoluteLayout.LayoutFlags="PositionProportional"
+                   Padding="0">
+                <Image Source="zap_w.png"
+                       HeightRequest="24"
+                       WidthRequest="24"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Frame>
+        </AbsoluteLayout>
+    </Grid>
+</ContentPage>

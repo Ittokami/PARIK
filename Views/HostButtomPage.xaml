@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PARIK.Views.HostButtomPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#121212">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <!-- Conteúdo principal -->
+        <ContentView x:Name="ContentArea"
+                     Grid.Row="0"
+                     VerticalOptions="FillAndExpand" />
+
+        <!-- Bottom Navigation -->
+        <Grid Grid.Row="1"
+              HeightRequest="75"
+              BackgroundColor="Transparent"
+              Padding="0"
+              Margin="0"
+              VerticalOptions="End">
+
+            <Grid>
+                <!-- Barra de fundo arredondada -->
+                <Frame CornerRadius="25"
+                       HeightRequest="70"
+                       Padding="0"
+                       BackgroundColor="#1E1E1E"
+                       Margin="-5,0,-5,0"
+                       HasShadow="False"
+                       VerticalOptions="End">
+                    <Grid ColumnDefinitions="*,*,*,*,*"
+                          VerticalOptions="Center"
+                          HorizontalOptions="FillAndExpand"
+                          ColumnSpacing="10">
+
+                        <!-- Menu -->
+                        <Image Source="home_w.png"
+                               HeightRequest="25"
+                               WidthRequest="25"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnMenuClicked" />
+                            </Image.GestureRecognizers>
+                        </Image>
+
+                        <!-- Vitrine -->
+                        <Image Grid.Column="1"
+                               Source="store_w.png"
+                               HeightRequest="25"
+                               WidthRequest="25"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnVitrineClicked" />
+                            </Image.GestureRecognizers>
+                        </Image>
+
+                        <!-- Espaço central (para o botão flutuante) -->
+                        <BoxView Grid.Column="2" Opacity="0" />
+
+                        <!-- Fórum -->
+                        <Image Grid.Column="3"
+                               Source="people_w.png"
+                               HeightRequest="25"
+                               WidthRequest="25"                               
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnForumClicked" />
+                            </Image.GestureRecognizers>
+                        </Image>
+
+                        <!-- Conta -->
+                        <Image Grid.Column="4"
+                               Source="user_icon_w.png"
+                               HeightRequest="25"
+                               WidthRequest="25"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnContaClicked"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+
+                    </Grid>
+                </Frame>
+
+                <!-- Botão central flutuante -->
+                <Frame WidthRequest="70"
+                       HeightRequest="70"
+                       CornerRadius="35"
+                       BackgroundColor="#E50914"
+                       BorderColor="#121212"
+                       HasShadow="True"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"
+                       TranslationY="-10">
+                    <Image Source="bulletpoint_w.png"
+                           HeightRequest="34"
+                           WidthRequest="34"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnHomeClicked" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Frame>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

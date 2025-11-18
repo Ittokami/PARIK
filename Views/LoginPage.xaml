@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PARIK.Views.LoginPage"             
+             BackgroundColor="#121212">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <VerticalStackLayout Padding="30" Spacing="10">
+
+            <!-- Logo -->
+            <Image Grid.Row="0" Source="pariklogo.png"
+               HeightRequest="100"
+               WidthRequest="100"
+               Scale="2"
+               HorizontalOptions="Center"
+               Margin="0,10,0,10"/>
+
+            <!-- Títulos -->
+            <Label Text="Bem-vindo de volta"
+               FontAttributes="Bold"
+               FontSize="22"
+               TextColor="White"
+               HorizontalOptions="Center"/>
+
+            <Label Text="Acesse sua conta para continuar"
+               FontSize="14"
+               TextColor="#B0B0B0"
+               HorizontalOptions="Center"
+               Margin="0,0,0,30"/>
+
+            <!-- Campos de Login -->
+
+            <Frame CornerRadius="14"
+                   BackgroundColor="#1A1A1A"
+                   HasShadow="False"
+                   Padding="15"
+                   BorderColor="Transparent">
+                <Grid ColumnDefinitions="30,*,Auto">
+                    <Image Source="user_icon_w.png" HeightRequest="20" />
+                    <Entry Placeholder="Usuário ou E-mail" x:Name="txtEmail"
+                           Grid.Column="1"
+                           PlaceholderColor="#AAAAAA"
+                           TextColor="White"
+                           BackgroundColor="Transparent"
+                           Margin="10,0,0,0"/>
+                </Grid>
+            </Frame>
+
+            <Frame CornerRadius="14"
+                   BackgroundColor="#1A1A1A"
+                   HasShadow="False"
+                   Padding="15"
+                   BorderColor="Transparent">
+                <Grid ColumnDefinitions="30,*,Auto">
+                    <Image Source="user_icon_w.png" HeightRequest="20" />
+                    <Entry Placeholder="Senha" x:Name="txtSenha"
+                           Grid.Column="1"
+                           PlaceholderColor="#AAAAAA"
+                           TextColor="White"
+                           IsPassword="True"
+                           BackgroundColor="Transparent"
+                           Margin="10,0,0,0"/>
+                </Grid>
+            </Frame>
+
+            <!-- Botão Entrar -->
+            <Button Text="Entrar" Clicked="OnLoginClicked"
+                BackgroundColor="#E50914"
+                TextColor="White"
+                CornerRadius="12"
+                FontAttributes="Bold"
+                HeightRequest="50"
+                Margin="0,10,0,0"/>
+
+            <!-- Links secundários -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                <Label Text="Esqueceu a senha?" TextColor="#B0B0B0" FontSize="13" VerticalOptions="Center"/>
+                <Button Clicked="Button_Clicked" Text="Criar conta" TextColor="#E50914" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            <Grid Padding="0,15,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <BoxView Grid.Column="0" HeightRequest="1" BackgroundColor="#888888" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="OU" FontAttributes="Bold" TextColor="#888888" HorizontalOptions="Center" Margin="10,0"/>
+                <BoxView Grid.Column="2" HeightRequest="1" BackgroundColor="#888888" VerticalOptions="Center" />
+            </Grid>
+            <Button Text="Voltar ao Menu" BackgroundColor="Transparent" TextColor="#E50914" BorderColor="#E50914" BorderWidth="1" CornerRadius="12" FontAttributes="Bold" HeightRequest="45" Clicked="Return_Clicked"/>
+        </VerticalStackLayout>
+
+        <!-- ===== RODAPÉ ===== -->
+        <Grid Grid.Row="3"
+              Padding="20,10"
+              BackgroundColor="Transparent"
+              VerticalOptions="End">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="25">
+                <Label Text="Versão 1.0 | PARIK"  TextColor="LightGray"/>
+            </HorizontalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,45 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PARIK.Views.Empresa_AcessoPage"
+             BackgroundColor="#121212"
+             Title="Acesso à Empresa">
+
+    <Grid RowDefinitions="Auto" TranslationY="60">
+        <VerticalStackLayout Padding="10" Spacing="10">
+
+            <!-- Logo -->
+            <Image Grid.Row="0" Source="pariklogo.png" HeightRequest="100" WidthRequest="100" Scale="2" HorizontalOptions="Center" Margin="0,10,0,10"/>
+
+            <Label Text="Acessar Empresa Existente"
+               FontSize="22"
+               TextColor="White"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+            <Frame CornerRadius="14" BackgroundColor="#1A1A1A" HasShadow="False" Padding="15" BorderColor="Transparent">
+                <Entry x:Name="txtCodigo" Placeholder="Código da Empresa"
+               PlaceholderColor="#777" TextColor="White"/>
+            </Frame>
+
+            <Frame CornerRadius="14" BackgroundColor="#1A1A1A" HasShadow="False" Padding="15" BorderColor="Transparent">
+                <Entry x:Name="txtSenha" Placeholder="Senha de Acesso"
+               IsPassword="True" PlaceholderColor="#777" TextColor="White"/>
+            </Frame>
+
+            <VerticalStackLayout>
+                <Button Text="Acessar" BackgroundColor="#E50914" TextColor="White" CornerRadius="30" Clicked="BtnAcessar_Clicked" WidthRequest="250"/>
+                <Grid Padding="0,10,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <BoxView Grid.Column="0" HeightRequest="1" BackgroundColor="#888888" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="OU" FontAttributes="Bold" TextColor="#888888" HorizontalOptions="Center" Margin="10,0"/>
+                    <BoxView Grid.Column="2" HeightRequest="1" BackgroundColor="#888888" VerticalOptions="Center" />
+                </Grid>
+                <Button Text="Voltar" BackgroundColor="Transparent" TextColor="#E50914" BorderColor="#E50914" CornerRadius="30" Clicked="BtnVoltar_Clicked" WidthRequest="250"/>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

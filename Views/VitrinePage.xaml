@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PARIK.Views.VitrinePage">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Bem-vindo de volta!"
+               FontSize="22"
+               FontAttributes="Bold"
+               TextColor="#470b0b" />
+
+        <Frame HasShadow="True"
+               CornerRadius="15"
+               Padding="15"
+               BorderColor="#EEE"
+               BackgroundColor="White">
+            <Label Text="Selecione uma categoria para exibir as opções."
+                   FontSize="14"
+                   TextColor="#333" />
+        </Frame>
+
+        <!-- Botões de categoria -->
+        <StackLayout Orientation="Horizontal" Spacing="10">
+            <Frame x:Name="BtnTodos"
+                   BackgroundColor="#470b0b"
+                   CornerRadius="15"
+                   Padding="10,5"
+                   HasShadow="False">
+                <Label Text="Todos"
+                       TextColor="White"
+                       FontSize="14">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCategoriaTapped" CommandParameter="todos" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Frame>
+
+            <Frame x:Name="BtnServicos"
+                   BackgroundColor="#F5F5F5"
+                   CornerRadius="15"
+                   Padding="10,5"
+                   HasShadow="False">
+                <Label Text="Serviços"
+                       TextColor="#470b0b"
+                       FontSize="14">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCategoriaTapped" CommandParameter="servicos" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Frame>
+
+            <Frame x:Name="BtnProdutos"
+                   BackgroundColor="#F5F5F5"
+                   CornerRadius="15"
+                   Padding="10,5"
+                   HasShadow="False">
+                <Label Text="Produtos"
+                       TextColor="#470b0b"
+                       FontSize="14">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCategoriaTapped" CommandParameter="produtos" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Frame>
+        </StackLayout>
+
+        <!-- Área dos botões dinâmicos -->
+        <StackLayout x:Name="DynamicButtonsArea"
+                     Orientation="Horizontal"
+                     Spacing="25"
+                     IsVisible="False"
+                     HorizontalOptions="Center"
+                     Margin="0,20,0,0">
+        </StackLayout>
+    </VerticalStackLayout>
+</ContentView>

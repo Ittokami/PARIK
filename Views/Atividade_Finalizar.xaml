@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PARIK.Views.Atividade_Finalizar"             
+             xmlns:viewmodels="clr-namespace:PARIK.ViewModels"
+             Title="Atividade_Finalizar">
+    
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <Label Text="Finalizar Ordem de Serviço"
+               FontSize="22"
+               FontAttributes="Bold"
+               TextColor="White" />
+
+        <Frame BackgroundColor="#1E1E1E" CornerRadius="15" Padding="15">
+            <Grid>
+                <Label Text="{Binding OrdemSelecionada.Titulo}"
+                   TextColor="#E50914"
+                   FontAttributes="Bold"
+                   FontSize="18" />
+                <Label Text="{Binding OrdemSelecionada.Descricao}"
+                   TextColor="#CCCCCC"
+                   FontSize="14" />
+            </Grid>
+        </Frame>
+
+        <Editor Placeholder="Adicione uma observação final..."
+                Text="{Binding OrdemSelecionada.ObservacaoFinal}"
+                BackgroundColor="#222"
+                TextColor="White"
+                IsEnabled="{Binding PodeEditar}"
+                HeightRequest="150"/>
+
+        <Button Text="Concluir Ordem"
+                Command="{Binding ConcluirCommand}"
+                BackgroundColor="#E50914"
+                TextColor="White"
+                CornerRadius="10"
+                IsEnabled="{Binding PodeEditar}" />
+
+        <Button Text="Reabrir Ordem"
+                Command="{Binding ReabrirCommand}"
+                BackgroundColor="#470b0b"
+                TextColor="White"
+                CornerRadius="10"
+                IsVisible="{Binding OrdemSelecionada.Editavel, Converter={StaticResource InverseBoolConverter}}" />
+    </VerticalStackLayout>
+</ContentPage>

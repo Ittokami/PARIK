@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PARIK.BaseLogin"
+             Title="BaseLogin">
+
+    <Grid RowDefinitions="Auto,400,*,Auto">
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto"
+              Padding="2">
+            <StackLayout>
+                <Image Source="pariklogo.png"
+                    WidthRequest="140"
+                    HeightRequest="140"
+                       Scale="1.5"
+                    Aspect="AspectFit" />
+                <Label Text="Bem-vindo ao PARIK.ONE" TextColor="White" FontSize="18" HorizontalOptions="Center"/>
+                <Label Text="Explore o sistema e descubra novas possibilidades."
+                       FontSize="14"
+                       HorizontalOptions="Center"
+                       TextColor="#BBBBBB"
+                       LineBreakMode="WordWrap"/>
+            </StackLayout>
+        </Grid>
+        <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+        <VerticalStackLayout Padding="5" Grid.Row="1">
+            <Frame CornerRadius="20"
+                   BackgroundColor="Transparent"
+                   Padding="0,0,80,30" >
+                <VerticalStackLayout Spacing="5">
+                    <VerticalStackLayout Padding="0,20,100,0" Spacing="5" >
+                        <Button Text="Adquirir o Sistema"
+                                BackgroundColor="#E50914"
+                                FontSize="14"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="50"/>
+
+                        <Button Text="Acessar demonstração"
+                                BackgroundColor="#2A2A2A"
+                                FontSize="14"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="50"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Lojas Disponíveis:"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="White" Margin="5"/>
+            <Frame CornerRadius="20" Padding="15" Margin="2"
+                   BackgroundColor="#2A2A2A"
+                   WidthRequest="325"
+                   HorizontalOptions="Start"
+                   HasShadow="False">
+                <HorizontalStackLayout Spacing="15">
+                    <Image Source="user_icon_w.png" HeightRequest="42"/>
+                    <VerticalStackLayout>
+                        <Label TextColor="White" FontSize="16" HorizontalTextAlignment="Start" Text="Área Comercial" FontAttributes="Bold" />
+                        <Label TextColor="#BBBBBB" FontSize="12" HorizontalTextAlignment="Start" Text="Gerencie sua vitrine e conecte-se a clientes"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5" Padding="5">
+                    <ImageButton Source="pariklogo.png" HeightRequest="85" WidthRequest="85" Scale="1.5"/>
+                </VerticalStackLayout>
+            </ScrollView>
+        </VerticalStackLayout>
+
+        <!-- ===== ACESSO RÁPIDO - BOTÃO DE EMPRESA ===== -->
+        <ScrollView Grid.Row="2" Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+            <StackLayout Orientation="Vertical">
+                <Label Text="Acesso Rápido:"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="White" Margin="5"/>
+                <FlexLayout>
+                    <Frame 
+                        CornerRadius="15"
+                        Padding="15"
+                        BackgroundColor="#2A2A2A"
+                        HasShadow="False"
+                        Margin="10,5"
+                        HeightRequest="90"
+                        WidthRequest="300">
+
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding EmpresaCommand2}"                                
+                                NumberOfTapsRequired="1"/>
+                        </Frame.GestureRecognizers>
+
+                        <HorizontalStackLayout
+                            VerticalOptions="Center"
+                            Spacing="15">
+
+                            <Image 
+                                Source="user_icon_w.png"
+                                HeightRequest="40"
+                                WidthRequest="40"
+                                VerticalOptions="Center" />
+
+                            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                <Label 
+                                    Text="Nome da Empresa"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="#E50914" />
+
+                                <Label 
+                                    Text="Acesse o painel de gestão"
+                                    FontSize="13"
+                                    TextColor="#BBBBBB" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+                </FlexLayout>
+            </StackLayout>
+        </ScrollView>
+
+        <!-- ===== RODAPÉ ===== -->
+        <Grid Grid.Row="3"
+              Padding="20,10"
+              BackgroundColor="Transparent"
+              VerticalOptions="End">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="25">
+                <Label Text="Versão 1.0 | PARIK"  TextColor="LightGray"/>
+            </HorizontalStackLayout>
+
+        </Grid>
+
+        <Label Text="Lojas"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="White" Margin="5"/>
+
+        <Frame CornerRadius="20" Padding="15" Margin="5"
+                       BackgroundColor="#2A2A2A"
+                       HasShadow="False">
+            <HorizontalStackLayout Spacing="15">
+                <Image Source="user_icon_w.png" HeightRequest="42"/>
+                <VerticalStackLayout>
+                    <Label Text="Área Comercial" TextColor="#E50914" FontSize="18" FontAttributes="Bold"/>
+                    <Label Text="Gerencie sua vitrine e conecte-se a clientes" TextColor="#BBBBBB" FontSize="12"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Frame>
+        <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5" Padding="5">
+                <ImageButton Source="pariklogo.png" HeightRequest="85" WidthRequest="85" Scale="2"/>
+                <Label Text="PARIK" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ===== BOTÃO FLUTUANTE ===== -->
+        <AbsoluteLayout Grid.RowSpan="4" Padding="5">
+            <Frame BackgroundColor="#E50914"
+                   CornerRadius="40"
+                   WidthRequest="56"
+                   HeightRequest="56"
+                   HasShadow="True"
+                   AbsoluteLayout.LayoutBounds="1,1,56,56"
+                   AbsoluteLayout.LayoutFlags="PositionProportional"
+                   Padding="0">
+                <Image Source="play_w.png"
+                       HeightRequest="24"
+                       WidthRequest="24"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Frame>
+        </AbsoluteLayout>
+    </Grid>
+</ContentPage>

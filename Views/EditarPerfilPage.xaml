@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PARIK.ViewModels"
+             x:Class="PARIK.Views.EditarPerfilPage">
+
+    <ContentView.BindingContext>
+        <viewmodels:EditarPerfilViewModel />
+    </ContentView.BindingContext>
+
+    <VerticalStackLayout Spacing="5">
+        
+        <!-- LOGO -->
+        <Frame WidthRequest="120" HeightRequest="120" CornerRadius="60" BackgroundColor="#1E1E1E" Padding="5" HorizontalOptions="Center">
+
+            <Image Source="pariklogo_w.png" Aspect="AspectFill" WidthRequest="100" HeightRequest="100" Clip="EllipseGeometry">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding SelecionarImagemCommand}" />
+                </Image.GestureRecognizers>
+            </Image>
+        </Frame>
+        <Label Text="Toque para adicionar Imagem" FontSize="12" HorizontalTextAlignment="Center" TextColor="#888"/>
+       
+        <Frame BackgroundColor="Transparent" CornerRadius="15" Padding="5">
+            <VerticalStackLayout Spacing="15">
+
+                <Frame BackgroundColor="#1E1E1E" CornerRadius="15">
+                    <VerticalStackLayout>
+                        <Label Text="Nome" TextColor="#BBBBBB" FontSize="13" />
+                        <Entry Text="{Binding Nome}" 
+                           Placeholder="Seu nome"
+                           TextColor="White"
+                           PlaceholderColor="#666"
+                           BackgroundColor="Transparent"
+                           HeightRequest="40"
+                           Margin="0,5,0,0" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame BackgroundColor="#1E1E1E" CornerRadius="15">
+                    <VerticalStackLayout>
+                        <Label Text="E-mail" TextColor="#BBBBBB" FontSize="13" />
+                        <Entry Text="{Binding Email}" 
+                           Placeholder="exemplo@email.com"
+                           TextColor="White"
+                           PlaceholderColor="#666"
+                           BackgroundColor="Transparent"
+                           HeightRequest="40"
+                           Margin="0,5,0,0" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame BackgroundColor="#1E1E1E" CornerRadius="15">
+                    <VerticalStackLayout>
+                        <Label Text="Empresa" TextColor="#BBBBBB" FontSize="13" />
+                        <Entry Text="{Binding EmpresaNome}" 
+                           IsReadOnly="True"
+                           TextColor="#999"
+                           BackgroundColor="Transparent"
+                           HeightRequest="40"
+                           Margin="0,5,0,0" />
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Text="Salvar Alterações"
+                BackgroundColor="#E50914"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                Command="{Binding SalvarCommand}"
+                HeightRequest="45" />
+
+        <Button Text="Cancelar"
+                BackgroundColor="#333"
+                TextColor="White"
+                CornerRadius="10"
+                Command="{Binding CancelarCommand}"
+                HeightRequest="45" />
+    </VerticalStackLayout>
+</ContentView>

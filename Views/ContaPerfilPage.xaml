@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"                 
+             xmlns:viewmodels="clr-namespace:PARIK.ViewModels"
+             x:Class="PARIK.Views.ContaPerfilPage">
+
+    <ContentView.BindingContext>
+        <viewmodels:ContaViewModel />
+    </ContentView.BindingContext>
+    <StackLayout>
+        <Grid RowDefinitions="*,*" VerticalOptions="End">
+            <!-- 🔹 RODAPÉ: SAIR -->
+            <VerticalStackLayout Grid.Row="1" Margin="10" Spacing="10" VerticalOptions="End">
+                <Button Text="Sair da Conta"
+                    Margin="10"
+                    BackgroundColor="#E50914"
+                    TextColor="White" WidthRequest="300"
+                    CornerRadius="10"
+                    Command="{Binding LogoutCommand}" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </StackLayout>
+</ContentView>
